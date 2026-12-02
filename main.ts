@@ -707,10 +707,10 @@ function anneal(puzzle, partial, grid, iterBudget, seed) {
 // anneal and descend again. Returns { grid, cost }.
 function localSearch(puzzle, partial, iterBudget) {
   const grid = completeGrid(puzzle, partial);
-  let cost = descend(puzzle, partial, grid, 80);
+  let cost = descend(puzzle, partial, grid, 40);
   if (cost === 0) return { grid, cost };
   const a = anneal(puzzle, partial, grid, iterBudget, puzzleSeed(puzzle));
-  cost = descend(puzzle, partial, a.grid, 80);
+  cost = descend(puzzle, partial, a.grid, 40);
   return { grid: a.grid, cost };
 }
 
@@ -727,8 +727,8 @@ const PROBE_BUDGET_SMALL = 200000;
 const PROBE_BUDGET_BIG = 40000;
 const SEARCH_BUDGET_SMALL = 800000;
 const GLOBAL_BUDGET = 900000;
-const LS_ITERS_PER_CELL = 80;
-const LS_ITERS_MAX = 450000;
+const LS_ITERS_PER_CELL = 42;
+const LS_ITERS_MAX = 250000;
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
